@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RainBelt</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#2b1055,#b06ab3);font-family:sans-serif;color:#fff;text-align:center}
+h1{font-size:2.4em;letter-spacing:.12em}
+.sub{color:#ffd7ef}
+</style>
+</head>
+<body>
+<div>
+<h1>RainBelt</h1>
+<p class="sub">お城、建設中でございます。</p>
+<p>Coming Soon</p>
+</div>
+</body>
+</html>
