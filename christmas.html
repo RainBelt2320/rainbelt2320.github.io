@@ -57,7 +57,7 @@ function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
 function render(){
  $('coins').textContent=state.coins;
  $('albumCount').textContent=`所持 ${state.owned.length} / ${CARDS.length}`+(state.owned.length===CARDS.length?'　✨コンプリート！':'');
- $('album').innerHTML=CARDS.map(c=>`<div class="${state.owned.includes(c.id)?'':'locked'}"><img src="${c.img}" alt="${c.name}"><p>${state.owned.includes(c.id)?c.name:'？？？'}</p></div>`).join('');
+ $('album').innerHTML=CARDS.map(c=>`<div class="${state.owned.includes(c.id)?'':'locked'}"><img src="${c.img}" alt="${c.name}"><p>${state.owned.includes(c.id)?c.name:'？？？'}</p>${state.owned.includes(c.id)?`<a href="${c.img}" download="${c.id}.jpg">画像を保存</a>`:''}</div>`).join('');
  $('galleryImg').src=GALLERY;
  $('galleryImg').className=state.gallery?'':'blur';
  $('unlock').disabled=state.gallery;
