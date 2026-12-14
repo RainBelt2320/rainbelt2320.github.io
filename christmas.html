@@ -74,4 +74,4 @@ $('unlock').onclick=()=>{if(state.coins<1000){alert('コインが足りません
 $('exportBtn').onclick=()=>{$('passphrase').value=btoa(unescape(encodeURIComponent(JSON.stringify(state))));$('passMsg').textContent='合言葉を表示しました。保存してください。'};
 $('importBtn').onclick=()=>{try{state=JSON.parse(decodeURIComponent(escape(atob($('passphrase').value.trim()))));save();$('passMsg').textContent='記録を戻しました。'}catch(e){$('passMsg').textContent='合言葉が正しくありません。'}};
 render();
-</script></body></html>
+</script><script src="i18n.js"></script></body></html>
