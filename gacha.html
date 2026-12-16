@@ -54,9 +54,9 @@ function render(){
  const list=albumCards(), got=list.filter(c=>state.owned.includes(c.id)).length;
  $('albumCount').textContent=`所持 ${got} / ${list.length}`+(got===list.length&&list.length?'　✨コンプリート！':'');
  const normalComplete=NORMAL.length===32&&NORMAL.every(c=>state.owned.includes(c.id));
- $('completionNormal').innerHTML=(tab==='normal'&&normalComplete&&COMPLETION_NORMAL_IMG)?`<div class="completion"><h3>🎉 通常ガチャ コンプリート！</h3><img src="${COMPLETION_NORMAL_IMG}" alt="通常ガチャ コンプリート画面"><p>通常ガチャ32枚コンプリートおめでとうございます！</p><p class="note">この画面やアルバムのスクリーンショットをXのDMなどで見せてくださった方へ、お好きなキャラを選んでいただいて、特別版の画像をプレゼントいたします。DMが苦手な方は、Xの投稿やリプライで見せてくださっても大丈夫です。よろしければお気軽にどうぞ。</p><p><a href="${COMPLETION_NORMAL_IMG}" download="completion-normal.jpg">画像を保存</a></p></div>`:'';
+ $('completionNormal').innerHTML=(tab==='normal'&&normalComplete&&COMPLETION_NORMAL_IMG)?`<div class="completion"><h3>🎉 通常ガチャ コンプリート！</h3><img src="${COMPLETION_NORMAL_IMG}" alt="通常ガチャ コンプリート画面"><p>コンプリートで解放</p><p>通常ガチャ32枚コンプリートおめでとうございます！</p><p><a href="${COMPLETION_NORMAL_IMG}" download="completion-normal.jpg">画像を保存</a></p></div>`:'';
  const christmasComplete=LIMITED.length===8&&LIMITED.every(c=>state.owned.includes(c.id));
- $('completionChristmas').innerHTML=(tab==='limited'&&christmasComplete&&COMPLETION_CHRISTMAS_IMG)?`<div class="completion"><h3>🎄 クリスマスガチャ コンプリート！</h3><img src="${COMPLETION_CHRISTMAS_IMG}" alt="クリスマスガチャ コンプリート画面"><p>クリスマスガチャ8枚コンプリートおめでとうございます！</p><p class="note">この画面やアルバムのスクリーンショットをXのDMなどで見せてくださった方へ、お好きなキャラを選んでいただいて、特別版の画像をプレゼントいたします。DMが苦手な方は、Xの投稿やリプライで見せてくださっても大丈夫です。よろしければお気軽にどうぞ。</p><p><a href="${COMPLETION_CHRISTMAS_IMG}" download="completion-christmas.jpg">画像を保存</a></p></div>`:'';
+ $('completionChristmas').innerHTML=(tab==='limited'&&christmasComplete&&COMPLETION_CHRISTMAS_IMG)?`<div class="completion"><h3>🎄 クリスマスガチャ コンプリート！</h3><img src="${COMPLETION_CHRISTMAS_IMG}" alt="クリスマスガチャ コンプリート画面"><p>コンプリートで解放</p><p>クリスマスガチャ8枚コンプリートおめでとうございます！</p><p><a href="${COMPLETION_CHRISTMAS_IMG}" download="completion-christmas.jpg">画像を保存</a></p></div>`:'';
  $('album').innerHTML=list.map(c=>{const own=state.owned.includes(c.id);
   return `<div class="${own?'':'locked'}"><img src="${c.img}" alt="${own?c.name:'？？？'}">
   <p><span class="rank ${c.rank}">${c.rank}</span> ${own?c.name+'（'+c.shot+'）':'？？？'}</p>
