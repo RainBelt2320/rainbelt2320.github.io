@@ -6,11 +6,12 @@ body{margin:0;font-family:system-ui,sans-serif;background:#1b1030;color:#fff7fb}
 .wrap{max-width:960px;margin:auto;padding:20px}h1{color:#ffd7ec}
 .card{background:#2a1850;border:1px solid #7b4bb7;border-radius:18px;padding:18px;margin:18px 0}
 button{background:#d63384;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:700;cursor:pointer}
-button:disabled{opacity:.45}.tab{background:#3d2470}.tab.on{background:#d63384}
+button:disabled{opacity:.45}.tab{background:#3d2470;padding:10px 14px;margin:0 2px 6px 0}.tab.on{background:#d63384}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
 .album img,.result img{width:100%;border-radius:12px;display:block}
 .completion{max-width:420px;margin:16px auto;text-align:center}.completion img{width:100%;border-radius:16px;display:block;box-shadow:0 0 28px #f5c451,0 0 60px #d63384}.completion h3{color:#ffe08a}
 .locked img{filter:blur(14px) brightness(.65)}
+.memorial-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.memorial{border:1px solid #7b4bb7;border-radius:16px;padding:16px;text-align:center;background:#241243}.memorial h3{color:#ffe08a;margin-top:0}.memorial img{width:100%;border-radius:12px;display:block;box-shadow:0 0 28px #f5c451,0 0 60px #d63384}.memorial .mystery{min-height:180px;display:grid;place-items:center;font-size:2em;font-weight:800;color:#cdb4f0;border:1px dashed #7b4bb7;border-radius:12px}
 .coins{font-size:1.3em;font-weight:800;color:#ffe08a}.note{color:#e9d8ff;font-size:.92em}
 .rank{font-weight:800}.N{color:#a79cc9}.R{color:#60a5fa}.SR{color:#c084fc}.SSR{color:#f5c451}
 .result.ssr img{box-shadow:0 0 28px #f5c451,0 0 60px #d63384}
@@ -29,7 +30,8 @@ a{color:#ffd7ec}input{width:100%;padding:10px;border-radius:10px;border:1px soli
 <section class="card"><h2>📖 カードアルバム</h2>
 <p><button class="tab on" data-tab="normal">通常</button>
 <button class="tab" data-tab="limited">期間限定</button>
-<button class="tab" data-tab="nui">ぬい</button></p>
+<button class="tab" data-tab="nui">ぬい</button>
+<button class="tab" data-tab="memorial">コンプ記念</button></p>
 <p id="albumCount"></p><div id="completionNormal"></div><div id="completionChristmas"></div><div id="album" class="grid album"></div>
 <p class="note">引いたカード単独のSNS投稿はご遠慮ください。アルバムやコンプリート報告のスクリーンショットは歓迎です。</p></section>
 <section class="card"><h2>🔑 合言葉で引き継ぎ</h2>
@@ -47,20 +49,27 @@ let state; try{state=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){state={}
 state.coins=state.coins||0; state.owned=Array.isArray(state.owned)?state.owned:[]; state.gallery=!!state.gallery;
 const $=id=>document.getElementById(id); let tab='normal';
 function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
-function albumCards(){return tab==='normal'?NORMAL:tab==='limited'?LIMITED:NUI}
+function albumCards(){return tab==='normal'?NORMAL:tab==='limited'?LIMITED:tab==='nui'?NUI:[]}
+function memorialCard(title,img,complete,unlockText,downloadName,alt){return (complete&&img)?`<div class="memorial"><h3>${title}</h3><img src="${img}" alt="${alt}"><p><a href="${img}" download="${downloadName}">画像を保存</a></p></div>`:`<div class="memorial"><h3>${title}</h3><div class="mystery">？？？</div><p>${unlockText}</p></div>`}
 function render(){
  $('coins').textContent=state.coins;
  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
  const list=albumCards(), got=list.filter(c=>state.owned.includes(c.id)).length;
- $('albumCount').textContent=`所持 ${got} / ${list.length}`+(got===list.length&&list.length?'　✨コンプリート！':'');
  const normalComplete=NORMAL.length===32&&NORMAL.every(c=>state.owned.includes(c.id));
- $('completionNormal').innerHTML=(tab==='normal'&&normalComplete&&COMPLETION_NORMAL_IMG)?`<div class="completion"><h3>🎉 通常ガチャ コンプリート！</h3><img src="${COMPLETION_NORMAL_IMG}" alt="通常ガチャ コンプリート画面"><p>コンプリートで解放</p><p>通常ガチャ32枚コンプリートおめでとうございます！</p><p><a href="${COMPLETION_NORMAL_IMG}" download="completion-normal.jpg">画像を保存</a></p></div>`:'';
  const christmasComplete=LIMITED.length===8&&LIMITED.every(c=>state.owned.includes(c.id));
+ $('albumCount').textContent=(tab==='memorial')?`解放 ${(normalComplete?1:0)+(christmasComplete?1:0)} / 2`:`所持 ${got} / ${list.length}`+(got===list.length&&list.length?'　✨コンプリート！':'');
+ $('completionNormal').innerHTML=(tab==='normal'&&normalComplete&&COMPLETION_NORMAL_IMG)?`<div class="completion"><h3>🎉 通常ガチャ コンプリート！</h3><img src="${COMPLETION_NORMAL_IMG}" alt="通常ガチャ コンプリート画面"><p>コンプリートで解放</p><p>通常ガチャ32枚コンプリートおめでとうございます！</p><p><a href="${COMPLETION_NORMAL_IMG}" download="completion-normal.jpg">画像を保存</a></p></div>`:'';
  $('completionChristmas').innerHTML=(tab==='limited'&&christmasComplete&&COMPLETION_CHRISTMAS_IMG)?`<div class="completion"><h3>🎄 クリスマスガチャ コンプリート！</h3><img src="${COMPLETION_CHRISTMAS_IMG}" alt="クリスマスガチャ コンプリート画面"><p>コンプリートで解放</p><p>クリスマスガチャ8枚コンプリートおめでとうございます！</p><p><a href="${COMPLETION_CHRISTMAS_IMG}" download="completion-christmas.jpg">画像を保存</a></p></div>`:'';
- $('album').innerHTML=list.map(c=>{const own=state.owned.includes(c.id);
+ if(tab==='memorial'){
+  $('album').className='memorial-grid';
+  $('album').innerHTML=memorialCard('通常ガチャ コンプ記念',COMPLETION_NORMAL_IMG,normalComplete,'通常ガチャ32枚コンプリートで解放','completion-normal.jpg','通常ガチャ コンプリート画面')+memorialCard('クリスマスガチャ コンプ記念',COMPLETION_CHRISTMAS_IMG,christmasComplete,'クリスマスガチャ8枚コンプリートで解放','completion-christmas.jpg','クリスマスガチャ コンプリート画面');
+ }else{
+  $('album').className='grid album';
+  $('album').innerHTML=list.map(c=>{const own=state.owned.includes(c.id);
   return `<div class="${own?'':'locked'}"><img src="${c.img}" alt="${own?c.name:'？？？'}">
   <p><span class="rank ${c.rank}">${c.rank}</span> ${own?c.name+'（'+c.shot+'）':'？？？'}</p>
   ${own?`<a href="${c.img}" download="${c.id}.jpg">画像を保存</a>`:''}</div>`}).join('');
+ }
 }
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
 $('pull').onclick=()=>{
