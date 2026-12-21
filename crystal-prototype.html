@@ -13,7 +13,8 @@ body{background:#160a2e;color:#fff;font-family:"Hiragino Kaku Gothic ProN","Yu G
 #spread{position:absolute;left:50%;top:36%;width:10%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(.2);
 background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(255,220,250,.55) 35%,rgba(255,255,255,0) 70%);
 opacity:0;pointer-events:none;z-index:3}
-#spread.go{transition:transform .75s cubic-bezier(.16,1,.3,1),opacity .75s;transform:translate(-50%,-50%) scale(16);opacity:0}
+#spread.go{animation:spreadout .8s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes spreadout{0%{transform:translate(-50%,-50%) scale(.2);opacity:.9}100%{transform:translate(-50%,-50%) scale(16);opacity:0}}
 #morph{position:absolute;left:50%;top:36%;width:54%;aspect-ratio:3/4;transform:translate(-50%,-50%);z-index:4;cursor:pointer}
 #crystalImg{position:absolute;left:50%;top:50%;height:104%;transform:translate(-50%,-50%);pointer-events:none;
 filter:drop-shadow(0 0 14px rgba(255,255,255,.75));transition:opacity .55s,transform .65s cubic-bezier(.4,0,.2,1),filter .35s}
@@ -117,7 +118,7 @@ async function play(){
  crystal.style.filter=FILTER[rarity];                  // レア度の色がにじむ
  core.style.background=`radial-gradient(circle,#fff 0%,${TINT[rarity]} 38%,rgba(255,255,255,0) 72%)`;
  await wait(340);if(my!==run)return;
- spread.style.opacity=.9;requestAnimationFrame(()=>spread.className='go'); // 光が端へ広がる
+ spread.className='go'; // 光が端へ広がる
  card.className='on';
  requestAnimationFrame(()=>{cardBack.classList.add('rect');}); // 同じ場所で輪郭がカードへ
  crystal.style.opacity=0;crystal.style.transform='translate(-50%,-50%) scale(1.9,.96)';
@@ -125,7 +126,7 @@ async function play(){
  morph.style.filter=`drop-shadow(0 0 15px ${TINT[rarity]})`;
  $('stars').textContent=STARS[rarity];
  await wait(680);if(my!==run)return;
- phase='card';hint.style.opacity=1;rain.style.opacity=.55;
+ phase='card';hint.style.opacity=1;rain.style.opacity=.85;
 }
 async function typeLine(my){
  line.style.opacity=1;line.textContent='';
