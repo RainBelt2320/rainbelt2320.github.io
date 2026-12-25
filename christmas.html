@@ -60,7 +60,7 @@ function render(){
  $('coins').textContent=state.coins;
  const got=CARDS.filter(c=>state.owned.includes(c.id)).length;$('albumCount').textContent=`所持 ${got} / ${CARDS.length}`+(got===CARDS.length?'　✨コンプリート！':'');
  $('completionChristmas').innerHTML=(CARDS.length===8&&got===CARDS.length&&COMPLETION_CHRISTMAS_IMG)?`<div class="completion"><h3>🎄 クリスマスガチャ コンプリート！</h3><img src="${COMPLETION_CHRISTMAS_IMG}" alt="クリスマスガチャ コンプリート画面"><p>コンプリートで解放</p><p>クリスマスガチャ8枚コンプリートおめでとうございます！</p><p><a href="${COMPLETION_CHRISTMAS_IMG}" download="completion-christmas.jpg">画像を保存</a></p></div>`:'';
- $('album').innerHTML=CARDS.map(c=>`<div class="${state.owned.includes(c.id)?'':'locked'}"><img src="${c.img}" alt="${c.name}"><p>${state.owned.includes(c.id)?c.name:'？？？'}</p>${state.owned.includes(c.id)?`<a href="${c.img}" download="${c.id}.jpg">画像を保存</a>`:''}</div>`).join('');
+ $('album').innerHTML=CARDS.map(c=>`<div class="${state.owned.includes(c.id)?'':'locked'}"><img src="${c.img}" alt="${c.name}"${state.owned.includes(c.id)?` data-popup="${c.id}" style="cursor:pointer"`:''}><p>${state.owned.includes(c.id)?c.name:'？？？'}</p>${state.owned.includes(c.id)?`<a href="${c.img}" download="${c.id}.jpg">画像を保存</a>`:''}</div>`).join('');
  $('galleryImg').src=GALLERY;
  $('galleryImg').className=state.gallery?'':'blur';
  $('unlock').disabled=state.gallery;
@@ -72,9 +72,14 @@ $('startTap').onclick=()=>{if(timer)return;points=0;left=30;$('points').textCont
  timer=setInterval(()=>{left--;$('time').textContent=left;if(left<=0){clearInterval(timer);timer=null;$('present').hidden=true;const gain=Math.min(50,Math.floor(points/10));state.coins+=gain;$('tapMsg').textContent=gain+'コイン獲得！';save()}},1000)};
 $('present').onclick=()=>{points+=10;$('points').textContent=points;movePresent()};
 $('pull').onclick=()=>{if(state.coins<500){alert('コインが足りません');return}state.coins-=500;const c=CARDS[Math.floor(Math.random()*CARDS.length)];const dup=state.owned.includes(c.id);if(dup)state.coins+=30;else state.owned.push(c.id);
- $('result').innerHTML=`<img src="${c.img}" alt="${c.name}"><p>${c.name} SSR${dup?'（ダブり・30コイン還元）':''}</p>`;save()};
+ $('result').innerHTML=`<img src="${c.img}" alt="${c.name}"><p>${c.name} SSR${dup?'（ダブり・30コイン還元）':''}</p>`;save();
+ if(window.CrystalGacha)CrystalGacha.play([{card:Object.assign({},c,{rank:'SSR'}),dup:dup,isNew:!dup}],{limited:true});};
+$('album').addEventListener('click',e=>{
+ const id=e.target&&e.target.dataset?e.target.dataset.popup:null; if(!id||!window.CrystalGacha)return;
+ const c=CARDS.find(x=>x.id===id); if(c)CrystalGacha.popupCard(Object.assign({},c,{rank:'SSR'}));
+});
 $('unlock').onclick=()=>{if(state.coins<1000){alert('コインが足りません');return}state.coins-=1000;state.gallery=true;save()};
 $('exportBtn').onclick=()=>{$('passphrase').value=btoa(unescape(encodeURIComponent(JSON.stringify(state))));$('passMsg').textContent='合言葉を表示しました。保存してください。'};
 $('importBtn').onclick=()=>{try{state=JSON.parse(decodeURIComponent(escape(atob($('passphrase').value.trim()))));save();$('passMsg').textContent='記録を戻しました。'}catch(e){$('passMsg').textContent='合言葉が正しくありません。'}};
 render();
-</script><script src="i18n.js"></script></body></html>
+</script><script src="crystal-gacha.js"></script><script src="i18n.js"></script></body></html>
