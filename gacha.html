@@ -24,7 +24,7 @@ a{color:#ffd7ec}input{width:100%;padding:10px;border-radius:10px;border:1px soli
 <section class="card"><h2>ガチャを引く</h2>
 <p>1回100コイン、ダブりは30コイン還元。<br>
 排出率：<span class="rank N">N 52%</span>（スマホカメラ）／<span class="rank R">R 30%</span>（証明写真）／<span class="rank SR">SR 15%</span>（チェキ自撮り）／<span class="rank SSR">SSR 3%</span>（プリ機）</p>
-<button id="pull">ガチャを引く（100コイン）</button>
+<button id="pull">ガチャを引く（100コイン）</button> <button id="pull10">10連（1000コイン）</button>
 <div id="result" class="result" style="max-width:320px;margin-top:16px"></div></section>
 <section class="card"><h2>🧸 推しぬいガチャ</h2><p>全8種。1回100コイン、ダブりは30コイン還元。</p><button id="pullNui">ぬいガチャを引く（100コイン）</button><div id="resultNui" class="result" style="max-width:320px;margin-top:16px"></div></section>
 <section class="card"><h2>📖 カードアルバム</h2>
@@ -66,22 +66,34 @@ function render(){
  }else{
   $('album').className='grid album';
   $('album').innerHTML=list.map(c=>{const own=state.owned.includes(c.id);
-  return `<div class="${own?'':'locked'}"><img src="${c.img}" alt="${own?c.name:'？？？'}">
+  return `<div class="${own?'':'locked'}"><img src="${c.img}" alt="${own?c.name:'？？？'}"${own?` data-popup="${c.id}" style="cursor:pointer"`:''}>
   <p><span class="rank ${c.rank}">${c.rank}</span> ${own?c.name+'（'+c.shot+'）':'？？？'}</p>
   ${own?`<a href="${c.img}" download="${c.id}.jpg">画像を保存</a>`:''}</div>`}).join('');
  }
 }
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
-$('pull').onclick=()=>{
- if(state.coins<100){alert('コインが足りません。クリスマスの間のプレゼントタップで稼げます🎁');return}
- state.coins-=100;
+function drawOne(){
  const roll=Math.random()*100, rank=roll<52?'N':roll<82?'R':roll<97?'SR':'SSR';
  const pool=NORMAL.filter(c=>c.rank===rank), c=pool[Math.floor(Math.random()*pool.length)];
  const dup=state.owned.includes(c.id); if(dup)state.coins+=30; else state.owned.push(c.id);
- const r=$('result'); r.className='result'+(rank==='SSR'?' ssr':'');
- r.innerHTML=`<img src="${c.img}" alt="${c.name}"><p><span class="rank ${rank}">${rank}</span> ${c.name}（${c.shot}）${dup?' ダブり・30コイン還元':' ✨NEW！'}</p>`;
+ return {card:c,dup:dup,isNew:!dup};
+}
+function doPull(n){
+ const cost=100*n;
+ if(state.coins<cost){alert('コインが足りません。クリスマスの間のプレゼントタップで稼げます🎁');return}
+ state.coins-=cost;
+ const results=[]; for(let i=0;i<n;i++)results.push(drawOne());
+ const r=$('result'); r.className='result';
+ r.innerHTML=results.map(x=>`<p><span class="rank ${x.card.rank}">${x.card.rank}</span> ${x.card.name}（${x.card.shot}）${x.dup?' ダブり・30コイン還元':' ✨NEW！'}</p>`).join('');
  save();
-};
+ if(window.CrystalGacha)CrystalGacha.play(results,{});
+}
+$('pull').onclick=()=>doPull(1);
+$('pull10').onclick=()=>doPull(10);
+$('album').addEventListener('click',e=>{
+ const id=e.target&&e.target.dataset?e.target.dataset.popup:null; if(!id||!window.CrystalGacha)return;
+ const c=[...NORMAL,...LIMITED,...NUI].find(x=>x.id===id); if(c)CrystalGacha.popupCard(c);
+});
 $('pullNui').onclick=()=>{if(state.coins<100){alert('コインが足りません。クリスマスの間のプレゼントタップで稼げます🎁');return}state.coins-=100;const c=NUI[Math.floor(Math.random()*NUI.length)];const dup=state.owned.includes(c.id);if(dup)state.coins+=30;else state.owned.push(c.id);$('resultNui').innerHTML=`<img src="${c.img}" alt="${c.name}"><p>🧸 ${c.name}${dup?' ダブり・30コイン還元':' ✨NEW！'}</p>`;save();};
 $('exportBtn').onclick=()=>{$('passphrase').value=btoa(unescape(encodeURIComponent(JSON.stringify(state))));$('passMsg').textContent='合言葉を表示しました。保存してください。'};
 $('importBtn').onclick=()=>{try{
@@ -91,4 +103,4 @@ $('importBtn').onclick=()=>{try{
  $('passMsg').textContent='記録を戻しました。';
 }catch(e){$('passMsg').textContent='合言葉が正しくありません。'}};
 render();
-</script><script src="i18n.js"></script></body></html>
+</script><script src="crystal-gacha.js"></script><script src="i18n.js"></script></body></html>
