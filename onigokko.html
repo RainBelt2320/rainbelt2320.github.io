@@ -62,7 +62,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1b1030;font-family:sy
       <button type="button" data-stage="castle">お城</button>
       <button type="button" data-stage="everyone">みんな</button>
     </div>
-    <button type="button" class="play-btn" id="play-btn">フル画面で遊ぶ</button>
+    <button type="button" class="play-btn" id="play-btn">逢魔街で捕まえる</button>
     <a class="backlink" href="game.html">← ゲームセンターへ戻る</a>
   </section>
 
@@ -102,11 +102,15 @@ let stageKey='oumagai';
 $('entrance-bg').src=ASSETS.bgStart;
 $('face-f').src=ASSETS.rainF;$('face-m').src=ASSETS.rainM;$('ob-egg').src=ASSETS.eggplant;
 $('frameimg').src=ASSETS.frame;$('result-bg').src=ASSETS.bgStart;
+const PLAY_LABELS={oumagai:'逢魔街で捕まえる',castle:'お城で捕まえる',everyone:'みんなで捕まえる'};
+function updatePlayBtn(){$('play-btn').textContent=PLAY_LABELS[stageKey];}
 document.querySelectorAll('#stage-sel button').forEach(b=>{
   if(b.dataset.stage===stageKey)b.classList.add('sel');
   b.addEventListener('click',()=>{stageKey=b.dataset.stage;
-    document.querySelectorAll('#stage-sel button').forEach(x=>x.classList.toggle('sel',x===b));});
+    document.querySelectorAll('#stage-sel button').forEach(x=>x.classList.toggle('sel',x===b));
+    updatePlayBtn();});
 });
+updatePlayBtn();
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));}
 
 /* ---- sound ---- */
