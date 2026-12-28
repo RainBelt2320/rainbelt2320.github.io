@@ -63,7 +63,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1b1030;font-family:sy
       <button type="button" data-stage="everyone">みんな</button>
     </div>
     <button type="button" class="play-btn" id="play-btn">逢魔街で捕まえる</button>
-    <a class="backlink" href="game.html?v=5">← ゲームセンターへ戻る</a>
+    <a class="backlink" href="game.html?v=6">← ゲームセンターへ戻る</a>
   </section>
 
   <section class="screen" id="game">
@@ -97,7 +97,8 @@ if(typeof wallet.coins!=='number')wallet.coins=0;
 function addCoins(n){wallet.coins+=n;localStorage.setItem(KEY,JSON.stringify(wallet));}
 const $=id=>document.getElementById(id);
 const CHARS=[['rainF','Rain'],['rainM','レイン'],['will','ウィル'],['lucian','ルシアン'],['hakuju','白寿'],['seika','青華'],['kaien','廻焔'],['toa','虎空']];
-const NORMAL_CHARS=CHARS.slice(2);/* レイン2人は特別枠のみ（各1回・+100） */
+/* 通常出現はステージ別。レイン2人は特別枠のみ（各1回・+100） */
+const STAGE_CHARS={oumagai:CHARS.slice(4),castle:CHARS.slice(2,4),everyone:CHARS.slice(2)};
 const STAGES={oumagai:{bg:'bgOumagai',ob:'ghost',obName:'おばけ'},castle:{bg:'bgCastle',ob:'cupcake',obName:'カップケーキ'},everyone:{bg:'bgEveryone',ob:'bomb',obName:'爆弾'}};
 let stageKey='oumagai';
 $('entrance-bg').src=ASSETS.bgStart;
@@ -184,7 +185,7 @@ function makeEnt(kind,imgKey,wFrac,speed,pts,extra){
   ents.push(e);return e;
 }
 function spawnMochi(){
-  const c=NORMAL_CHARS[Math.floor(Math.random()*NORMAL_CHARS.length)];
+  const pool=STAGE_CHARS[stageKey];const c=pool[Math.floor(Math.random()*pool.length)];
   const s=SIZES[Math.floor(Math.random()*3)];
   makeEnt('mochi',c[0],s.w,rand(s.vMin,s.vMax),s.pts,{charName:c[1],sizeKey:s.key,sizeLabel:s.label});
 }
@@ -277,7 +278,7 @@ function endGame(){
   if(!rewarded){rewarded=true;if(reward>0)addCoins(reward);}
   $('r-score').textContent=score;$('r-coins').textContent=reward;$('r-wallet').textContent=wallet.coins;
   let rows='<tr><td>捕まえた数</td><td class="n">'+stats.caught+'</td></tr>';
-  for(const k of['大きい','普通','小さい','レイン'])if(stats.bySize[k])rows+='<tr><td>'+k+'</td><td class="n">'+stats.bySize[k]+'</td></tr>';
+  for(const k of['大きい','普通','小さい'])if(stats.bySize[k])rows+='<tr><td>'+k+'</td><td class="n">'+stats.bySize[k]+'</td></tr>';
   for(const c of CHARS)if(stats.byChar[c[1]])rows+='<tr><td>'+c[1]+'</td><td class="n">'+stats.byChar[c[1]]+'</td></tr>';
   rows+='<tr><td>おじゃま</td><td class="n">'+stats.obTotal+'</td></tr>';
   for(const k in stats.ob)rows+='<tr><td>'+k+'</td><td class="n">'+stats.ob[k]+'</td></tr>';
@@ -291,7 +292,7 @@ $('play-btn').addEventListener('click',()=>{
   startGame();
 });
 $('again-btn').addEventListener('click',startGame);
-$('close-btn').addEventListener('click',()=>{location.href='game.html?v=5';});
+$('close-btn').addEventListener('click',()=>{location.href='game.html?v=6';});
 </script>
 <script src="i18n.js"></script>
 </body></html>
