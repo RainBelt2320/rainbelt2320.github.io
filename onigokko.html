@@ -35,7 +35,7 @@ body{display:flex;align-items:center;justify-content:center}
 @keyframes floatUp{to{transform:translate(-50%,-190%);opacity:0}}
 #hud{position:absolute;z-index:7;top:4.5%;left:8%;right:8%;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
 .pill{background:rgba(27,16,48,.82);color:#fff;font-weight:800;border-radius:999px;padding:.3em .9em;font-size:clamp(14px,4.4vw,19px)}
-#sound-btn{position:absolute;z-index:8;bottom:4.5%;right:8%;border:2px solid #f3c6ff;background:rgba(43,16,85,.9);color:#fff;font-weight:700;border-radius:999px;padding:.4em 1em;font-size:clamp(12px,3.6vw,15px);cursor:pointer}
+#sound-btn{position:relative;z-index:2;margin-top:2%;border:2px solid #f3c6ff;background:rgba(43,16,85,.9);color:#fff;font-weight:700;border-radius:999px;padding:.4em 1em;font-size:clamp(12px,3.6vw,15px);cursor:pointer}
 #result{padding:6% 6%;gap:2%}
 .result-card{position:relative;z-index:2;background:rgba(255,255,255,.92);border:3px solid #f3c6ff;border-radius:20px;padding:5% 6%;width:100%;text-align:center;overflow-y:auto}
 .result-card h2{margin:.1em 0;color:#a03d8f;font-size:clamp(22px,7vw,32px)}
@@ -68,7 +68,8 @@ body{display:flex;align-items:center;justify-content:center}
     </div>
     <p class="start-sub">🏆 ハイスコア <span id="hs-start-val">-</span> ポイント</p>
     <button type="button" class="play-btn" id="play-btn">逢魔街で捕まえる</button>
-    <a class="backlink" href="game.html?v=12">← ゲームセンターへ戻る</a>
+    <a class="backlink" href="game.html?v=13">← ゲームセンターへ戻る</a>
+    <button type="button" id="sound-btn">音楽・ぷるん音 オン</button>
   </section>
 
   <section class="screen" id="game">
@@ -76,7 +77,6 @@ body{display:flex;align-items:center;justify-content:center}
     <div id="field"></div>
     <img id="frameimg" alt="">
     <div id="hud"><span class="pill"><span id="hud-score">0</span> ポイント</span><span class="pill">⏱ <span id="hud-time">30</span></span></div>
-    <button type="button" id="sound-btn">音楽・ぷるん音 オン</button>
   </section>
 
   <section class="screen" id="result">
@@ -329,7 +329,7 @@ $('play-btn').addEventListener('click',()=>{
   startGame();
 });
 $('again-btn').addEventListener('click',()=>{if(soundOn){unlockAudio();purun();}startGame();});
-$('close-btn').addEventListener('click',()=>{location.href='game.html?v=12';});
+$('close-btn').addEventListener('click',()=>{location.href='game.html?v=13';});
 </script>
 <script src="i18n.js"></script>
 </body></html>
