@@ -38,11 +38,11 @@ a.btn{display:inline-block;background:#d63384;color:#fff;text-decoration:none;bo
 .candy-parade-wrap{position:relative;width:100%;aspect-ratio:2048/682;flex:none}
 .candy-parade-wrap .candy-lav{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:18px}
 .candy-parade{position:absolute;left:9.5%;right:9.5%;top:23.5%;bottom:21.5%;overflow:hidden}
-.candy-parade .candy-runner{position:absolute;bottom:0;left:102%;width:17%;animation:candyRun 14s linear infinite;will-change:left}
+.candy-parade .candy-runner{position:absolute;bottom:0;left:115%;width:16%;animation:candyRun 26s linear infinite;will-change:left}
 .candy-parade .candy-runner img{width:100%;display:block;animation:candyBounce .62s ease-in-out infinite alternate;transform-origin:50% 100%}
 .candy-parade .candy-runner.candy-egg{width:13.5%}
 .candy-parade .candy-runner.candy-egg img{animation-duration:.34s}
-@keyframes candyRun{from{left:102%}to{left:-28%}}
+@keyframes candyRun{from{left:115%}to{left:-155%}}
 @keyframes candyBounce{from{transform:translateY(0) scale(1.12,.82)}to{transform:translateY(-14%) scale(.94,1.08)}}
 .candy-parade-wrap .candy-gframe{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .candy-play{position:relative;display:block;width:min(88%,460px);margin-top:4px;transition:transform .12s;text-decoration:none}
@@ -89,12 +89,12 @@ document.querySelectorAll('[data-candy]').forEach(function(el){el.src=A[el.datas
 var box=document.getElementById('candy-parade');
 ['rainF','rainM','will','lucian','hakuju','seika','kaien','toa'].forEach(function(k,i){
   var d=document.createElement('div');d.className='candy-runner';
-  d.style.animationDelay=(-i*1.45)+'s';
+  d.style.animationDelay=(-i*(26/9))+'s';
   d.innerHTML='<img alt="" src="'+A[k]+'" style="animation-delay:'+(-i*0.13)+'s">';
   box.appendChild(d);
 });
 var e=document.createElement('div');e.className='candy-runner candy-egg';
-e.style.animationDelay=(-8*1.45+0.9)+'s';
+e.style.animationDelay=(-(26-(26/9)*0.75))+'s';
 e.innerHTML='<img alt="" src="'+A.eggplant+'">';
 box.appendChild(e);
 })();
