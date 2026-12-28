@@ -1,1 +1,64 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RainBelt ゲームセンター</title><style>body{margin:0;font-family:system-ui,sans-serif;background:#1b1030;color:#fff7fb}.wrap{max-width:800px;margin:auto;padding:24px}.card{background:#2a1850;border:1px solid #7b4bb7;border-radius:18px;padding:20px;margin:16px 0}a.btn{display:inline-block;background:#d63384;color:#fff;text-decoration:none;border-radius:999px;padding:12px 20px;font-weight:700}</style></head><body><div class="wrap"><p><a href="index.html" style="color:#ffd7ec">← お城へ戻る</a></p><h1>🎮 ゲームセンター</h1><p>ガチャも期間限定ガチャもミニゲームも、ここからどうぞ。コインとカードは保存されます。</p><section class="card"><h2>🎄 クリスマスの間</h2><p>期間限定ガチャ、プレゼントタップ、ギャラリー。</p><a class="btn" href="christmas.html">クリスマスの間へ →</a></section><section class="card"><h2>🎴 通常ガチャ・アルバム</h2><p>通常ガチャ32枚と共通アルバム。</p><a class="btn" href="gacha.html">通常ガチャへ →</a></section><section class="card"><h2>🎲 ミニゲーム</h2><p>もちぷににおにごっこ、レインちゃんど〜こだ、スライドパズル、じゃんけんでコイン稼ぎ。</p><a class="btn" href="minigames.html">ミニゲームへ →</a></section></div><script src="i18n.js"></script></body></html>
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RainBelt ゲームセンター</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#1b1030;color:#fff7fb}
+.wrap{max-width:800px;margin:auto;padding:24px}
+.card{background:#2a1850;border:1px solid #7b4bb7;border-radius:18px;padding:20px;margin:16px 0}
+button{background:#d63384;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:700;cursor:pointer}
+button.gold{background:#b8860b}button.pill{background:#7b4bb7}
+a{color:#ffd7ec}.meta{color:#e6ccff;font-size:.9rem}.small{font-size:.9rem}.bold{font-weight:700}
+.stage-wrap{position:relative;min-height:320px;border-radius:14px;overflow:hidden;background:#120826}
+.stage-wrap img.stage{display:block;width:100%}
+.stage-tag{position:absolute;left:.5rem;top:.5rem;background:rgba(27,16,48,.85);padding:.25rem .6rem;border-radius:999px;font-size:.8rem}
+.found-marker{position:absolute;transform:translate(-50%,-50%);background:#d63384;color:#fff;font-weight:800;border-radius:50%;width:2rem;height:2rem;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px rgba(255,215,236,.7)}
+.stage-cover{position:absolute;inset:0;background:rgba(27,16,48,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;padding:1rem;text-align:center}
+.stage-cover[hidden],.hint-cover[hidden],[hidden]{display:none!important}
+.game-bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:.8rem}
+.puzzle-board{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.puzzle-tile{aspect-ratio:1;border-radius:6px;padding:0;background-repeat:no-repeat}
+.puzzle-blank{aspect-ratio:1;background:#120826;border-radius:6px}
+.hint-cover{position:absolute;inset:0}.hint-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.janken-hands{display:flex;gap:1rem;justify-content:center;margin-top:1rem}
+.janken-hand{background:#3a2166;display:flex;flex-direction:column;align-items:center;gap:.3rem;padding:1rem 1.4rem;border-radius:16px}
+.janken-hand .glyph{font-size:2.2rem}
+.center{text-align:center}.versus{font-size:2.4rem;text-align:center;margin:.5rem 0}
+.janken-hand{background:none;padding:6px;transition:transform .12s,filter .12s}.janken-hand:active{transform:scale(.92);filter:brightness(1.25) drop-shadow(0 0 14px #ffd7ec)}
+
+html,body{min-height:100%}
+.wrap{min-height:100dvh;box-sizing:border-box;display:flex;flex-direction:column}
+.wrap .card{flex:1;display:flex;flex-direction:column;justify-content:center}
+.stage-wrap{min-height:min(70dvh,640px)}
+.janken-hand img{width:min(26vw,140px)!important;height:min(26vw,140px)!important}
+a.btn{display:inline-block;background:#d63384;color:#fff;text-decoration:none;border-radius:999px;padding:12px 20px;font-weight:700}
+.corner{margin-top:1.6rem}
+</style></head><body><div class="wrap">
+<p><a href="index.html">← お城へ戻る</a></p>
+<h1>🎮 ゲームセンター</h1>
+<p>ガチャも期間限定ガチャもミニゲームも、ここからどうぞ。コインとカードは保存されます。</p>
+<p>所持コイン：<strong id="coins">0</strong> 枚</p>
+<h2 class="corner">🎴 ガチャコーナー</h2>
+<section class="card"><h2>🎴 通常ガチャ・アルバム</h2><p class="meta">通常ガチャ32枚と共通アルバム。</p><p><a class="btn" href="gacha.html">通常ガチャへ →</a></p></section>
+<section class="card"><h2>🎄 クリスマスの間</h2><p class="meta">期間限定ガチャ、プレゼントタップ、ギャラリー。</p><p><a class="btn" href="christmas.html">クリスマスの間へ →</a></p></section>
+<h2 class="corner">🎲 ミニゲームコーナー</h2>
+<section class="card"><h2>🍆 もちぷににおにごっこ</h2>
+<p class="meta">もちぷに達が逃げ出した！誰か捕まえて〜！(°д°)ﾉﾀﾞﾚｶ〜</p>
+<p><a class="btn" href="onigokko.html">フル画面で遊ぶ →</a></p>
+</section>
+<section class="card"><h2>🔍 レインちゃんど〜こだ</h2>
+<p class="meta">全20ステージ・ランダム出題　報酬：15秒以内 30枚 ／ 40秒以内 20枚 ／ それ以外 10枚（コインがもらえるのは20回まで）</p>
+<p><a class="btn" href="dokoda.html">遊ぶ →</a></p>
+</section>
+<section class="card"><h2>🧩 スライドパズル</h2>
+<p class="meta">3×3・8タイル＋空白　絵は毎回ランダム　報酬：ノーヒントでクリア 50枚 ／ ヒント使用 20枚</p>
+<p><a class="btn" href="slide-puzzle.html">遊ぶ →</a></p>
+</section>
+<section class="card"><h2>✊ じゃんけん</h2>
+<p class="meta">勝てば5コイン ／ あいこは引き直し ／ 負けは0枚　回数制限なし</p>
+<p><a class="btn" href="janken.html">遊ぶ →</a></p>
+</section>
+</div>
+<script>
+const KEY='rainbelt-christmas-room-v1';
+let state=JSON.parse(localStorage.getItem(KEY)||'{"coins":0,"owned":[],"gallery":false}');
+if(typeof state.coins!=='number')state.coins=0;
+document.getElementById('coins').textContent=state.coins;
+</script><script src="i18n.js"></script></body></html>
