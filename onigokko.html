@@ -41,6 +41,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1b1030;font-family:sy
 .result-card table{margin:.6em auto;border-collapse:collapse;font-size:clamp(13px,4vw,16px);font-weight:700;color:#5b2a86}
 .result-card td{padding:.18em .7em;text-align:left}
 .result-card td.n{text-align:right}
+.highscore{margin:.15em 0;font-weight:800;color:#7b2d8b;font-size:clamp(14px,4.4vw,19px)}
+.hs-new{margin:.1em 0;font-weight:900;color:#d63384;font-size:clamp(16px,5vw,22px)}
 .coin-get{font-size:clamp(17px,5.4vw,23px);font-weight:900;color:#b8860b}
 .btn-row{position:relative;z-index:2;display:flex;gap:.8em;margin-top:auto}
 .btn-row button{border:0;background:#d63384;color:#fff;font-weight:900;border-radius:999px;padding:.7em 1.6em;font-size:clamp(15px,4.8vw,20px);cursor:pointer;box-shadow:0 4px 0 #a02060}
@@ -62,8 +64,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1b1030;font-family:sy
       <button type="button" data-stage="castle">お城</button>
       <button type="button" data-stage="everyone">みんな</button>
     </div>
+    <p class="start-sub">🏆 ハイスコア <span id="hs-start-val">-</span> ポイント</p>
     <button type="button" class="play-btn" id="play-btn">逢魔街で捕まえる</button>
-    <a class="backlink" href="game.html?v=6">← ゲームセンターへ戻る</a>
+    <a class="backlink" href="game.html?v=7">← ゲームセンターへ戻る</a>
   </section>
 
   <section class="screen" id="game">
@@ -78,6 +81,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1b1030;font-family:sy
     <div class="result-card">
       <h2>結果</h2>
       <div class="big-score"><span id="r-score">0</span> ポイント</div>
+      <p class="highscore">🏆 ハイスコア <span id="r-hs-val">0</span> ポイント</p>
+      <p class="hs-new" id="r-hs-new" hidden>🎉 ハイスコア更新！</p>
       <table id="r-table"></table>
       <p class="coin-get">🪙 <span id="r-coins">0</span> コインGET！</p>
       <p style="margin:.2em 0;font-weight:700;color:#5b2a86">所持コイン：<span id="r-wallet">0</span> 枚</p>
@@ -95,6 +100,10 @@ const KEY='rainbelt-christmas-room-v1';
 let wallet;try{wallet=JSON.parse(localStorage.getItem(KEY)||'{"coins":0,"owned":[],"gallery":false}')}catch(e){wallet={coins:0,owned:[],gallery:false}}
 if(typeof wallet.coins!=='number')wallet.coins=0;
 function addCoins(n){wallet.coins+=n;localStorage.setItem(KEY,JSON.stringify(wallet));}
+const HS_KEY='rainbelt-onigokko-highscore-v1';
+let highScores;try{highScores=JSON.parse(localStorage.getItem(HS_KEY)||'{}')}catch(e){highScores={}}
+if(!highScores||typeof highScores!=='object')highScores={};
+function updateStartHighScore(){const v=highScores[stageKey];document.getElementById('hs-start-val').textContent=(typeof v==='number'&&v>0)?v:'-';}
 const $=id=>document.getElementById(id);
 const CHARS=[['rainF','Rain'],['rainM','レイン'],['will','ウィル'],['lucian','ルシアン'],['hakuju','白寿'],['seika','青華'],['kaien','廻焔'],['toa','虎空']];
 /* 通常出現はステージ別。レイン2人は特別枠のみ（各1回・+100） */
@@ -110,9 +119,9 @@ document.querySelectorAll('#stage-sel button').forEach(b=>{
   if(b.dataset.stage===stageKey)b.classList.add('sel');
   b.addEventListener('click',()=>{stageKey=b.dataset.stage;
     document.querySelectorAll('#stage-sel button').forEach(x=>x.classList.toggle('sel',x===b));
-    updatePlayBtn();});
+    updatePlayBtn();updateStartHighScore();});
 });
-updatePlayBtn();
+updatePlayBtn();updateStartHighScore();
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));}
 
 /* ---- sound ---- */
@@ -274,7 +283,13 @@ function startGame(){
 function endGame(){
   playing=false;cancelAnimationFrame(raf);stopBgm();
   ents.forEach(e=>e.el.remove());ents=[];
-  const reward=Math.min(100,Math.floor(score*0.2));
+  const reward=Math.min(100,Math.floor(score*0.1));
+  const prevHigh=highScores[stageKey]||0;
+  const isNewHigh=score>prevHigh;
+  if(isNewHigh){highScores[stageKey]=score;try{localStorage.setItem(HS_KEY,JSON.stringify(highScores));}catch(e){}}
+  $('r-hs-val').textContent=Math.max(prevHigh,score);
+  $('r-hs-new').hidden=!isNewHigh;
+  updateStartHighScore();
   if(!rewarded){rewarded=true;if(reward>0)addCoins(reward);}
   $('r-score').textContent=score;$('r-coins').textContent=reward;$('r-wallet').textContent=wallet.coins;
   let rows='<tr><td>捕まえた数</td><td class="n">'+stats.caught+'</td></tr>';
@@ -292,7 +307,7 @@ $('play-btn').addEventListener('click',()=>{
   startGame();
 });
 $('again-btn').addEventListener('click',startGame);
-$('close-btn').addEventListener('click',()=>{location.href='game.html?v=6';});
+$('close-btn').addEventListener('click',()=>{location.href='game.html?v=7';});
 </script>
 <script src="i18n.js"></script>
 </body></html>
