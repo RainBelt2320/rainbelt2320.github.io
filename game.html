@@ -57,7 +57,7 @@ section[id],h2[id]{scroll-margin-top:16px}
 <p>ガチャもミニゲームも、ここからどうぞ。コインとカードは保存されます。</p>
 <p>所持コイン：<strong id="coins">0</strong> 枚</p>
 <h2 class="corner" id="gacha-corner">🎴 ガチャコーナー</h2>
-<section class="card" id="gacha"><h2>🎴 通常ガチャ・アルバム</h2><p class="meta">通常ガチャ32枚と共通アルバム。</p><p><a class="btn" href="gacha.html?v=2">通常ガチャへ →</a></p></section>
+<section class="card" id="gacha"><h2>🎴 通常ガチャ・アルバム</h2><p class="meta">通常ガチャ32枚と共通アルバム。</p><p><a class="btn" href="gacha.html?v=3">通常ガチャへ →</a></p></section>
 <h2 class="corner" id="minigames">🎲 ミニゲームコーナー</h2>
 <section class="candy-card" id="onigokko" aria-label="もちぷにおにごっこ">
 <img class="candy-logo" data-candy="logo" alt="もちぷにおにごっこ">
@@ -138,7 +138,7 @@ document.getElementById('coins').textContent=state.coins;
   });
 })();
 </script>
-<script src="i18n.js"></script><script>
+<script src="i18n.js?v=2"></script><script>
 (function(){
   if(!location.hash)return;
   if('scrollRestoration' in history)history.scrollRestoration='manual';
