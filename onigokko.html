@@ -36,16 +36,49 @@ body{display:flex;align-items:center;justify-content:center}
 #hud{position:absolute;z-index:7;top:4.5%;left:8%;right:8%;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
 .pill{background:rgba(27,16,48,.82);color:#fff;font-weight:800;border-radius:999px;padding:.3em .9em;font-size:clamp(14px,4.4vw,19px)}
 #sound-btn{position:relative;z-index:2;margin-top:2%;border:2px solid #f3c6ff;background:rgba(43,16,85,.9);color:#fff;font-weight:700;border-radius:999px;padding:.4em 1em;font-size:clamp(12px,3.6vw,15px);cursor:pointer}
-#result{padding:6% 6%;gap:2%}
-.result-card{position:relative;z-index:2;background:rgba(255,255,255,.92);border:3px solid #f3c6ff;border-radius:20px;padding:5% 6%;width:100%;text-align:center;overflow-y:auto}
-.result-card h2{margin:.1em 0;color:#a03d8f;font-size:clamp(22px,7vw,32px)}
-.big-score{font-size:clamp(34px,11vw,52px);font-weight:900;color:#d63384;line-height:1.1}
-.result-card table{margin:.6em auto;border-collapse:collapse;font-size:clamp(13px,4vw,16px);font-weight:700;color:#5b2a86}
-.result-card td{padding:.18em .7em;text-align:left}
-.result-card td.n{text-align:right}
-.highscore{margin:.15em 0;font-weight:800;color:#7b2d8b;font-size:clamp(14px,4.4vw,19px)}
-.hs-new{margin:.1em 0;font-weight:900;color:#d63384;font-size:clamp(16px,5vw,22px)}
-.coin-get{font-size:clamp(17px,5.4vw,23px);font-weight:900;color:#b8860b}
+#result{padding:4% 5%;gap:2%}
+.flip-wrap{position:relative;z-index:2;width:100%;flex:1;min-height:0;perspective:1200px}
+.flip-wrap.puni{animation:puniSquash .55s ease}
+@keyframes puniSquash{0%{transform:scale(1,1)}30%{transform:scale(1.035,.94)}55%{transform:scale(.985,1.02)}75%{transform:scale(1.01,.99)}100%{transform:scale(1,1)}}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.34,1.25,.5,1)}
+.flip-inner.flipped{transform:rotateY(180deg)}
+.result-card{position:absolute;inset:0;display:flex;flex-direction:column;gap:1.6%;background:linear-gradient(180deg,#fff8fd,#f4e9ff);border:3px solid #e9b8ff;border-radius:24px;padding:4.5% 5%;text-align:center;overflow-y:auto;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 10px 28px rgba(40,0,70,.35)}
+.result-card.back{transform:rotateY(180deg)}
+.rc-head{position:relative;min-height:2em;display:flex;align-items:center;justify-content:center}
+.rc-title{margin:0;padding:0 4.6em;color:#5b2a86;font-size:clamp(17px,5.4vw,25px);font-weight:900;letter-spacing:.04em}
+.flip-btn{position:absolute;right:0;top:50%;transform:translateY(-50%);border:0;background:linear-gradient(180deg,#9b4dca,#7b2d9e);color:#fff;font-weight:800;font-size:clamp(13px,4vw,16px);border-radius:999px;padding:.42em .95em;cursor:pointer;box-shadow:0 3px 0 #552f86}
+.flip-btn:active{transform:translateY(calc(-50% + 2px));box-shadow:0 1px 0 #552f86}
+.big-score{font-size:clamp(42px,13vw,62px);font-weight:900;color:#d63384;line-height:1.05}
+.big-score .unit{font-size:.42em;margin-left:.15em}
+.highscore{margin:0;font-weight:800;color:#7b2d8b;font-size:clamp(14px,4.4vw,19px)}
+.hs-new{margin:0;font-weight:900;color:#d63384;font-size:clamp(15px,4.8vw,21px)}
+.coin-band{display:flex;align-items:center;justify-content:space-between;gap:.6em;background:linear-gradient(180deg,#fff3c4,#ffe08a);border:2px solid #f2c94c;border-radius:16px;padding:2.6% 5%;color:#8a5a00}
+.coin-band .cb-label{font-weight:900;font-size:clamp(15px,4.8vw,20px);text-align:left}
+.coin-band .cb-sub{display:block;font-weight:700;font-size:clamp(11px,3.4vw,14px);color:#a5761a}
+.coin-band .cb-amt{font-weight:900;font-size:clamp(24px,7.6vw,36px);color:#d98a00;white-space:nowrap}
+.coin-band .cb-amt .unit{font-size:.5em;margin-left:.1em}
+.caught-box{background:rgba(255,255,255,.85);border-radius:18px;padding:3% 4%}
+.caught-title{margin:0 0 2%;font-weight:900;color:#5b2a86;font-size:clamp(15px,4.8vw,20px)}
+.caught-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5%}
+.caught-cell{background:#fdf2f9;border-radius:14px;padding:6% 2% 4%}
+.caught-cell.zero{opacity:.4}
+.caught-cell img{height:clamp(36px,11vw,56px);max-width:100%;object-fit:contain;display:block;margin:0 auto}
+.caught-cell .cnt{font-weight:900;color:#5b2a86;font-size:clamp(13px,4.2vw,18px)}
+.ob-line{display:flex;align-items:center;justify-content:center;gap:.45em;min-height:2em;font-weight:800;color:#5b2a86;font-size:clamp(14px,4.4vw,18px)}
+.ob-line img{height:1.9em;object-fit:contain}
+.wallet-line{margin:0;font-weight:700;color:#8a6bb5;font-size:clamp(12px,3.8vw,15px)}
+.break-table{width:100%;border-collapse:collapse;font-size:clamp(14px,4.4vw,18px);font-weight:700;color:#5b2a86}
+.break-table th{background:#e9d5ff;padding:.45em .4em;font-weight:900}
+.break-table th:first-child{border-radius:12px 0 0 12px}
+.break-table th:last-child{border-radius:0 12px 12px 0}
+.break-table td{padding:.42em .4em;border-bottom:1px solid #ecd9f7;text-align:left}
+.break-table td.c{text-align:center}
+.break-table td.n{text-align:right;font-weight:900}
+.break-table tr.minus td{color:#d6336c}
+.total-band{display:flex;align-items:center;justify-content:space-between;background:#ffe3f1;border-radius:16px;padding:2.6% 5%;color:#a03d8f}
+.total-band .tb-label{font-weight:900;font-size:clamp(15px,4.8vw,20px)}
+.total-band .tb-amt{font-weight:900;font-size:clamp(26px,8.4vw,40px);color:#d63384}
+.total-band .tb-amt .unit{font-size:.45em;margin-left:.15em}
 .btn-row{position:relative;z-index:2;display:flex;gap:.8em;margin-top:auto}
 .btn-row button{border:0;background:#d63384;color:#fff;font-weight:900;border-radius:999px;padding:.7em 1.6em;font-size:clamp(15px,4.8vw,20px);cursor:pointer;box-shadow:0 4px 0 #a02060}
 .btn-row button:active{transform:translateY(3px);box-shadow:0 1px 0 #a02060}
@@ -68,7 +101,7 @@ body{display:flex;align-items:center;justify-content:center}
     </div>
     <p class="start-sub">🏆 ハイスコア <span id="hs-start-val">-</span> ポイント</p>
     <button type="button" class="play-btn" id="play-btn">逢魔街で捕まえる</button>
-    <a class="backlink" href="game.html?v=14#onigokko">← ゲームセンターへ戻る</a>
+    <a class="backlink" href="game.html?v=15#onigokko">← ゲームセンターへ戻る</a>
     <button type="button" id="sound-btn">音楽・ぷるん音 オン</button>
   </section>
 
@@ -81,14 +114,46 @@ body{display:flex;align-items:center;justify-content:center}
 
   <section class="screen" id="result">
     <img class="bgimg" id="result-bg" alt="">
-    <div class="result-card">
-      <h2>結果</h2>
-      <div class="big-score"><span id="r-score">0</span> ポイント</div>
-      <p class="highscore">🏆 ハイスコア <span id="r-hs-val">0</span> ポイント</p>
-      <p class="hs-new" id="r-hs-new" hidden>🎉 ハイスコア更新！</p>
-      <table id="r-table"></table>
-      <p class="coin-get">🪙 <span id="r-coins">0</span> コインGET！</p>
-      <p style="margin:.2em 0;font-weight:700;color:#5b2a86">所持コイン：<span id="r-wallet">0</span> 枚</p>
+    <div class="flip-wrap" id="flip-wrap">
+      <div class="flip-inner" id="flip-inner">
+        <div class="result-card front">
+          <div class="rc-head">
+            <h2 class="rc-title">✦ 今回のスコア ✦</h2>
+            <button type="button" class="flip-btn" id="to-back-btn">↩ 内訳</button>
+          </div>
+          <div class="big-score"><span id="r-score">0</span><span class="unit">ポイント</span></div>
+          <p class="highscore">ハイスコア <span id="r-hs-val">0</span> ポイント</p>
+          <p class="hs-new" id="r-hs-new" hidden>🎉 ハイスコア更新！</p>
+          <div class="coin-band">
+            <span class="cb-label">⭐ 獲得コイン</span>
+            <span class="cb-amt">＋<span id="r-coins">0</span><span class="unit">枚</span></span>
+          </div>
+          <div class="caught-box">
+            <p class="caught-title">つかまえたもちぷに <span id="r-caught">0</span>体</p>
+            <div class="caught-grid" id="r-grid"></div>
+          </div>
+          <div class="ob-line" id="r-ob-line"></div>
+          <p class="wallet-line">所持コイン：<span id="r-wallet">0</span> 枚</p>
+        </div>
+        <div class="result-card back">
+          <div class="rc-head">
+            <h2 class="rc-title">✦ 得点の内訳 ✦</h2>
+            <button type="button" class="flip-btn" id="to-front-btn">↩ 戻る</button>
+          </div>
+          <table class="break-table">
+            <thead><tr><th>種類</th><th style="text-align:center">点数 × 数</th><th style="text-align:right">得点</th></tr></thead>
+            <tbody id="r-break"></tbody>
+          </table>
+          <div class="total-band">
+            <span class="tb-label">合計</span>
+            <span class="tb-amt"><span id="r-score2">0</span><span class="unit">ポイント</span></span>
+          </div>
+          <div class="coin-band">
+            <span class="cb-label">⭐ 獲得コイン<span class="cb-sub" id="r-coin-sub"></span></span>
+            <span class="cb-amt">＋<span id="r-coins2">0</span><span class="unit">枚</span></span>
+          </div>
+        </div>
+      </div>
     </div>
     <div class="btn-row">
       <button type="button" id="again-btn">もう一回</button>
@@ -244,7 +309,7 @@ function tapEnt(e){
   $('hud-score').textContent=score;
   floatText(e.x+e.ew/2,e.y+e.eh/2,(e.pts>0?'+':'')+e.pts,e.pts<0);
   popSound(e.pts>0);
-  if(e.kind==='obstacle'){stats.ob[e.obName]=(stats.ob[e.obName]||0)+1;stats.obTotal++;}
+  if(e.kind==='obstacle'){stats.ob[e.obName]=(stats.ob[e.obName]||0)+1;stats.obTotal++;stats.obPts+=e.pts;stats.obKinds[e.imgKey]=(stats.obKinds[e.imgKey]||0)+1;}
   else{stats.caught++;stats.bySize[e.sizeLabel]=(stats.bySize[e.sizeLabel]||0)+1;
        stats.byChar[e.charName]=(stats.byChar[e.charName]||0)+1;}
   e.el.classList.add('pop');setTimeout(()=>e.el.remove(),190);
@@ -293,7 +358,7 @@ function step(now){
 function startGame(){
   ents.forEach(e=>e.el.remove());ents=[];score=0;timeLeft=30;rewarded=false;
   spawnAcc=0.5;obAcc=1.7;obSmallAcc=2.7;
-  stats={caught:0,bySize:{},byChar:{},ob:{},obTotal:0};
+  stats={caught:0,bySize:{},byChar:{},ob:{},obTotal:0,obPts:0,obKinds:{}};
   $('hud-score').textContent='0';$('hud-time').textContent='30';
   $('game-bg').src=ASSETS[STAGES[stageKey].bg];
   show('game');playing=true;lastT=performance.now();
@@ -315,21 +380,49 @@ function endGame(){
   $('r-hs-new').hidden=!isNewHigh;
   updateStartHighScore();
   if(!rewarded){rewarded=true;if(reward>0)addCoins(reward);}
-  $('r-score').textContent=score;$('r-coins').textContent=reward;$('r-wallet').textContent=wallet.coins;
-  let rows='<tr><td>捕まえた数</td><td class="n">'+stats.caught+'</td></tr>';
-  for(const k of['大きい','普通','小さい'])if(stats.bySize[k])rows+='<tr><td>'+k+'</td><td class="n">'+stats.bySize[k]+'</td></tr>';
-  for(const c of CHARS)if(stats.byChar[c[1]])rows+='<tr><td>'+c[1]+'</td><td class="n">'+stats.byChar[c[1]]+'</td></tr>';
-  rows+='<tr><td>おじゃま</td><td class="n">'+stats.obTotal+'</td></tr>';
-  for(const k in stats.ob)rows+='<tr><td>'+k+'</td><td class="n">'+stats.ob[k]+'</td></tr>';
-  $('r-table').innerHTML=rows;
+  $('r-score').textContent=score;$('r-score2').textContent=score;
+  $('r-coins').textContent=reward;$('r-coins2').textContent=reward;
+  $('r-coin-sub').textContent=score+' ポイント × 10%'+(score>1000?' 上限100枚':'');
+  $('r-wallet').textContent=wallet.coins;
+  $('r-caught').textContent=stats.caught;
+  $('r-grid').innerHTML=CHARS.map(c=>{
+    const n=stats.byChar[c[1]]||0;
+    return '<div class="caught-cell'+(n?'':' zero')+'"><img alt="'+c[1]+'" src="'+ASSETS[c[0]]+'"><div class="cnt">× '+n+'</div></div>';
+  }).join('');
+  const obLine=$('r-ob-line');
+  if(stats.obTotal>0){
+    obLine.style.visibility='visible';
+    const icons=['eggplant','ghost','cupcake','bomb'].filter(k=>stats.obKinds[k])
+      .map(k=>'<img alt="" src="'+ASSETS[k]+'">').join('');
+    obLine.innerHTML='<span>おじゃまをタップ</span>'+icons+'<span>× '+stats.obTotal+'回</span>';
+  }else{
+    obLine.style.visibility='hidden';
+    obLine.innerHTML='<span>おじゃまをタップ</span>';
+  }
+  const brow=(label,unit,n,pts,minus)=>'<tr'+(minus?' class="minus"':'')+'><td>'+label+'</td><td class="c">'+unit+' × '+n+'</td><td class="n">'+pts+'</td></tr>';
+  const bl=stats.bySize['大きい']||0,bn=stats.bySize['普通']||0,bs=stats.bySize['小さい']||0,br=stats.bySize['レイン']||0;
+  $('r-break').innerHTML=
+    brow('大きい',10,bl+'体',bl*10)+
+    brow('普通',20,bn+'体',bn*20)+
+    brow('小さい',30,bs+'体',bs*30)+
+    brow('レイン',100,br+'体',br*100)+
+    brow('おじゃま',stats.obPts,stats.obTotal+'回',stats.obPts,stats.obTotal>0);
+  $('flip-inner').classList.remove('flipped');
   show('result');
 }
+function flipResult(toBack){
+  $('flip-inner').classList.toggle('flipped',toBack);
+  const w=$('flip-wrap');w.classList.remove('puni');void w.offsetWidth;w.classList.add('puni');
+  if(soundOn)purun();
+}
+$('to-back-btn').addEventListener('click',()=>flipResult(true));
+$('to-front-btn').addEventListener('click',()=>flipResult(false));
 $('play-btn').addEventListener('click',()=>{
   if(soundOn){unlockAudio();purun();}
   startGame();
 });
 $('again-btn').addEventListener('click',()=>{if(soundOn){unlockAudio();purun();}startGame();});
-$('close-btn').addEventListener('click',()=>{location.href='game.html?v=14#onigokko';});
+$('close-btn').addEventListener('click',()=>{location.href='game.html?v=15#onigokko';});
 </script>
-<script src="i18n.js?v=2"></script>
+<script src="i18n.js?v=3"></script>
 </body></html>
