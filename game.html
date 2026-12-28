@@ -68,7 +68,7 @@ section[id],h2[id]{scroll-margin-top:16px}
 <div class="candy-parade" id="candy-parade"></div>
 <img class="candy-gframe" data-candy="gummyFrame" alt="">
 </div>
-<a class="candy-play" href="onigokko.html?v=13"><img data-candy="gummyBtn" alt=""><span>捕まえに行く</span></a>
+<a class="candy-play" href="onigokko.html?v=14"><img data-candy="gummyBtn" alt=""><span>捕まえに行く</span></a>
 </section>
 <section class="card" id="dokoda"><h2>🔍 レインちゃんど〜こだ</h2>
 <p class="meta">全20ステージ・ランダム出題　報酬：15秒以内 30枚 ／ 40秒以内 20枚 ／ それ以外 10枚（コインがもらえるのは20回まで）</p>
@@ -138,4 +138,17 @@ document.getElementById('coins').textContent=state.coins;
   });
 })();
 </script>
-<script src="i18n.js"></script></body></html>
+<script src="i18n.js"></script><script>
+(function(){
+  if(!location.hash)return;
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  function go(){
+    var el=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if(el)el.scrollIntoView({block:'start'});
+  }
+  go();
+  requestAnimationFrame(go);
+  window.addEventListener('load',function(){go();setTimeout(go,80);setTimeout(go,300);});
+  window.addEventListener('pageshow',go);
+})();
+</script></body></html>
