@@ -17,9 +17,9 @@ button:disabled{opacity:.45}.tab{background:#3d2470;padding:10px 14px;margin:0 2
 .result.ssr img{box-shadow:0 0 28px #f5c451,0 0 60px #d63384}
 a{color:#ffd7ec}input{width:100%;padding:10px;border-radius:10px;border:1px solid #7b4bb7;margin:8px 0;box-sizing:border-box}
 </style></head><body><div class="wrap">
-<p><a href="index.html">← お城へ戻る</a>　<a href="christmas.html">🎄 クリスマスの間へ</a>　<a href="game.html">🎮 ミニゲームでコインを稼ぐ</a></p>
+<p><a href="index.html">← お城へ戻る</a>　<a href="game.html">🎮 ミニゲームでコインを稼ぐ</a></p>
 <h1>✨ 推しガチャ第1弾</h1>
-<p>全32種（8人×N／R／SR／SSR）。コインとカードはクリスマスの間と共通で、このブラウザに保存されます。</p>
+<p>全32種（8人×N／R／SR／SSR）。コインとカードはこのブラウザに保存されます。</p>
 <p class="coins">所持コイン：<span id="coins">0</span></p>
 <section class="card"><h2>ガチャを引く</h2>
 <p>1回100コイン、ダブりは30コイン還元。<br>
@@ -80,7 +80,7 @@ function drawOne(){
 }
 function doPull(n){
  const cost=100*n;
- if(state.coins<cost){alert('コインが足りません。クリスマスの間のプレゼントタップで稼げます🎁');return}
+ if(state.coins<cost){alert('コインが足りません。ミニゲームで稼げます🎮');return}
  state.coins-=cost;
  const results=[]; for(let i=0;i<n;i++)results.push(drawOne());
  const r=$('result'); r.className='result';
@@ -94,7 +94,7 @@ $('album').addEventListener('click',e=>{
  const id=e.target&&e.target.dataset?e.target.dataset.popup:null; if(!id||!window.CrystalGacha)return;
  const c=[...NORMAL,...LIMITED,...NUI].find(x=>x.id===id); if(c)CrystalGacha.popupCard(c);
 });
-$('pullNui').onclick=()=>{if(state.coins<100){alert('コインが足りません。クリスマスの間のプレゼントタップで稼げます🎁');return}state.coins-=100;const c=NUI[Math.floor(Math.random()*NUI.length)];const dup=state.owned.includes(c.id);if(dup)state.coins+=30;else state.owned.push(c.id);$('resultNui').innerHTML=`<img src="${c.img}" alt="${c.name}"><p>🧸 ${c.name}${dup?' ダブり・30コイン還元':' ✨NEW！'}</p>`;save();};
+$('pullNui').onclick=()=>{if(state.coins<100){alert('コインが足りません。ミニゲームで稼げます🎮');return}state.coins-=100;const c=NUI[Math.floor(Math.random()*NUI.length)];const dup=state.owned.includes(c.id);if(dup)state.coins+=30;else state.owned.push(c.id);$('resultNui').innerHTML=`<img src="${c.img}" alt="${c.name}"><p>🧸 ${c.name}${dup?' ダブり・30コイン還元':' ✨NEW！'}</p>`;save();};
 $('exportBtn').onclick=()=>{$('passphrase').value=btoa(unescape(encodeURIComponent(JSON.stringify(state))));$('passMsg').textContent='合言葉を表示しました。保存してください。'};
 $('importBtn').onclick=()=>{try{
  const next=JSON.parse(decodeURIComponent(escape(atob($('passphrase').value.trim()))));
