@@ -68,7 +68,7 @@ body{display:flex;align-items:center;justify-content:center}
     </div>
     <p class="start-sub">🏆 ハイスコア <span id="hs-start-val">-</span> ポイント</p>
     <button type="button" class="play-btn" id="play-btn">逢魔街で捕まえる</button>
-    <a class="backlink" href="game.html?v=13">← ゲームセンターへ戻る</a>
+    <a class="backlink" href="game.html?v=13#onigokko">← ゲームセンターへ戻る</a>
     <button type="button" id="sound-btn">音楽・ぷるん音 オン</button>
   </section>
 
@@ -329,7 +329,7 @@ $('play-btn').addEventListener('click',()=>{
   startGame();
 });
 $('again-btn').addEventListener('click',()=>{if(soundOn){unlockAudio();purun();}startGame();});
-$('close-btn').addEventListener('click',()=>{location.href='game.html?v=13';});
+$('close-btn').addEventListener('click',()=>{location.href='game.html?v=13#onigokko';});
 </script>
 <script src="i18n.js"></script>
 </body></html>

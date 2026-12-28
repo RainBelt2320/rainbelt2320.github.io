@@ -49,11 +49,13 @@ a.btn{display:inline-block;background:#d63384;color:#fff;text-decoration:none;bo
 .candy-play img{width:100%;display:block}
 .candy-play span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:clamp(18px,5vw,25px);text-shadow:0 2px 4px rgba(90,0,80,.45);letter-spacing:.06em}
 .candy-play:active{transform:scale(1.04,.86)}
+
+section[id],h2[id]{scroll-margin-top:16px}
 </style></head><body><div class="wrap">
-<p><a href="game.html">← ゲームセンターへ戻る</a></p>
+<p><a href="game.html#minigames">← ゲームセンターへ戻る</a></p>
 <h1>🎮 ミニゲーム</h1>
 <p>稼いだコインはガチャと共通の財布に貯まって、保存されます。所持コイン：<strong id="coins">0</strong> 枚</p>
-<section class="candy-card" aria-label="もちぷにおにごっこ">
+<section class="candy-card" id="onigokko" aria-label="もちぷにおにごっこ">
 <img class="candy-logo" data-candy="logo" alt="もちぷにおにごっこ">
 <span class="candy-badge">⏱ 30秒</span>
 <p class="candy-desc">もちぷに達が逃げ出した！誰か捕まえて〜！(°д°)ﾉﾀﾞﾚｶ〜</p>
@@ -64,15 +66,15 @@ a.btn{display:inline-block;background:#d63384;color:#fff;text-decoration:none;bo
 </div>
 <a class="candy-play" href="onigokko.html?v=13"><img data-candy="gummyBtn" alt=""><span>捕まえに行く</span></a>
 </section>
-<section class="card"><h2>🔍 レインちゃんど〜こだ</h2>
+<section class="card" id="dokoda"><h2>🔍 レインちゃんど〜こだ</h2>
 <p class="meta">全20ステージ・ランダム出題　報酬：15秒以内 30枚 ／ 40秒以内 20枚 ／ それ以外 10枚（コインがもらえるのは20回まで）</p>
 <p><a class="btn" href="dokoda.html">遊ぶ →</a></p>
 </section>
-<section class="card"><h2>🧩 スライドパズル</h2>
+<section class="card" id="slide-puzzle"><h2>🧩 スライドパズル</h2>
 <p class="meta">3×3・8タイル＋空白　絵は毎回ランダム　報酬：ノーヒントでクリア 50枚 ／ ヒント使用 20枚</p>
 <p><a class="btn" href="slide-puzzle.html">遊ぶ →</a></p>
 </section>
-<section class="card"><h2>✊ じゃんけん</h2>
+<section class="card" id="janken"><h2>✊ じゃんけん</h2>
 <p class="meta">勝てば5コイン ／ あいこは引き直し ／ 負けは0枚　回数制限なし</p>
 <p><a class="btn" href="janken.html">遊ぶ →</a></p>
 </section>
