@@ -25,7 +25,7 @@ a{color:#ffd7ec}input{width:100%;padding:10px;border-radius:10px;border:1px soli
 <p>1回100コイン、ダブりは30コイン還元。<br>
 排出率：<span class="rank N">N 52%</span>（スマホカメラ）／<span class="rank R">R 30%</span>（証明写真）／<span class="rank SR">SR 15%</span>（チェキ自撮り）／<span class="rank SSR">SSR 3%</span>（プリ機）</p>
 <button id="pull">ガチャを引く（100コイン）</button> <button id="pull10">10連（1000コイン）</button>
-<div id="result" class="result" style="max-width:320px;margin-top:16px"></div></section>
+<div id="result" class="result" style="max-width:320px;margin-top:16px"></div><div id="resultBoard"></div></section>
 <section class="card"><h2>🧸 推しぬいガチャ</h2><p>全8種。1回100コイン、ダブりは30コイン還元。</p><button id="pullNui">ぬいガチャを引く（100コイン）</button><div id="resultNui" class="result" style="max-width:320px;margin-top:16px"></div></section>
 <section class="card"><h2>📖 カードアルバム</h2>
 <p><button class="tab on" data-tab="normal">通常</button>
@@ -86,7 +86,7 @@ function doPull(n){
  const r=$('result'); r.className='result';
  r.innerHTML=results.map(x=>`<p><span class="rank ${x.card.rank}">${x.card.rank}</span> ${x.card.name}（${x.card.shot}）${x.dup?' ダブり・30コイン還元':' ✨NEW！'}</p>`).join('');
  save();
- if(window.CrystalGacha)CrystalGacha.play(results,{});
+ if(window.CrystalGacha)CrystalGacha.play(results,{boardEl:$('resultBoard')});
 }
 $('pull').onclick=()=>doPull(1);
 $('pull10').onclick=()=>doPull(10);
@@ -103,4 +103,4 @@ $('importBtn').onclick=()=>{try{
  $('passMsg').textContent='記録を戻しました。';
 }catch(e){$('passMsg').textContent='合言葉が正しくありません。'}};
 render();
-</script><script src="crystal-gacha.js"></script><script src="i18n.js"></script></body></html>
+</script><script src="crystal-gacha.js?v=2"></script><script src="i18n.js"></script></body></html>
