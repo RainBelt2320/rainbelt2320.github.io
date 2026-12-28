@@ -66,7 +66,7 @@ a.btn{display:inline-block;background:#d63384;color:#fff;text-decoration:none;bo
 <div class="candy-parade" id="candy-parade"></div>
 <img class="candy-gframe" data-candy="gummyFrame" alt="">
 </div>
-<a class="candy-play" href="onigokko.html?v=11"><img data-candy="gummyBtn" alt=""><span>捕まえに行く</span></a>
+<a class="candy-play" href="onigokko.html?v=12"><img data-candy="gummyBtn" alt=""><span>捕まえに行く</span></a>
 </section>
 <section class="card"><h2>🔍 レインちゃんど〜こだ</h2>
 <p class="meta">全20ステージ・ランダム出題　報酬：15秒以内 30枚 ／ 40秒以内 20枚 ／ それ以外 10枚（コインがもらえるのは20回まで）</p>
@@ -103,4 +103,37 @@ const KEY='rainbelt-christmas-room-v1';
 let state=JSON.parse(localStorage.getItem(KEY)||'{"coins":0,"owned":[],"gallery":false}');
 if(typeof state.coins!=='number')state.coins=0;
 document.getElementById('coins').textContent=state.coins;
-</script><script src="i18n.js"></script></body></html>
+</script><script>
+(function(){
+  var link=document.querySelector('.candy-play');
+  if(!link)return;
+  var moving=false;
+  link.addEventListener('click',function(ev){
+    if(moving){ev.preventDefault();return;}
+    if(ev.button!==0||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;
+    var soundOn=true;
+    try{soundOn=localStorage.getItem('rainbelt-onigokko-sound')!=='off';}catch(e){}
+    if(!soundOn)return;
+    var Ctx=window.AudioContext||window.webkitAudioContext;
+    if(!Ctx)return;
+    ev.preventDefault();moving=true;
+    var href=link.href;
+    try{
+      var ac=new Ctx();
+      if(ac.state!=='running'){var r=ac.resume();if(r&&r.catch)r.catch(function(){});}
+      var master=ac.createGain();master.gain.value=1;master.connect(ac.destination);
+      try{var buf=ac.createBuffer(1,1,ac.sampleRate);var src=ac.createBufferSource();src.buffer=buf;src.connect(master);src.start(0);}catch(e){}
+      var t=ac.currentTime+0.02;
+      var o=ac.createOscillator(),g=ac.createGain(),o2=ac.createOscillator(),g2=ac.createGain();
+      o.type='sine';o.frequency.setValueAtTime(620,t);o.frequency.exponentialRampToValueAtTime(210,t+0.16);
+      o2.type='triangle';o2.frequency.setValueAtTime(1240,t);o2.frequency.exponentialRampToValueAtTime(420,t+0.16);
+      g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.32,t+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t+0.2);
+      g2.gain.setValueAtTime(0.0001,t);g2.gain.exponentialRampToValueAtTime(0.10,t+0.015);g2.gain.exponentialRampToValueAtTime(0.0001,t+0.18);
+      o.connect(g);g.connect(master);o2.connect(g2);g2.connect(master);
+      o.start(t);o2.start(t);o.stop(t+0.22);o2.stop(t+0.22);
+    }catch(e){}
+    setTimeout(function(){location.href=href;},260);
+  });
+})();
+</script>
+<script src="i18n.js"></script></body></html>
