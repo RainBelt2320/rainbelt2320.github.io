@@ -59,7 +59,8 @@ body{display:flex;align-items:center;justify-content:center}
 .coin-band .cb-amt .unit{font-size:.5em;margin-left:.1em}
 .caught-box{background:rgba(255,255,255,.85);border-radius:18px;padding:3% 4%}
 .caught-title{margin:0 0 2%;font-weight:900;color:#5b2a86;font-size:clamp(15px,4.8vw,20px)}
-.caught-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5%}
+.caught-grid{display:flex;flex-direction:column;gap:8px}
+.caught-row{display:grid;gap:2.5%;margin:0 auto}
 .caught-cell{background:#fdf2f9;border-radius:14px;padding:6% 2% 4%}
 .caught-cell.zero{opacity:.4}
 .caught-cell img{height:clamp(36px,11vw,56px);max-width:100%;object-fit:contain;display:block;margin:0 auto}
@@ -101,7 +102,7 @@ body{display:flex;align-items:center;justify-content:center}
     </div>
     <p class="start-sub">🏆 ハイスコア <span id="hs-start-val">-</span> ポイント</p>
     <button type="button" class="play-btn" id="play-btn">逢魔街で捕まえる</button>
-    <a class="backlink" href="game.html?v=16#onigokko">← ゲームセンターへ戻る</a>
+    <a class="backlink" href="game.html?v=17#onigokko">← ゲームセンターへ戻る</a>
     <button type="button" id="sound-btn">音楽・ぷるん音 オン</button>
   </section>
 
@@ -385,10 +386,15 @@ function endGame(){
   $('r-coin-sub').textContent=score+' ポイント × 10%';
   $('r-wallet').textContent=wallet.coins;
   $('r-caught').textContent=stats.caught;
-  $('r-grid').innerHTML=CHARS.map(c=>{
-    const n=stats.byChar[c[1]]||0;
-    return '<div class="caught-cell'+(n?'':' zero')+'"><img alt="'+c[1]+'" src="'+ASSETS[c[0]]+'"><div class="cnt">× '+n+'</div></div>';
-  }).join('');
+  /* 結果アイコンはステージに登場する子だけ（逢魔街: レイン2人/四聖獣4人、お城: 4人横並び、みんな: 4列×2段） */
+  const RESULT_ROWS={oumagai:[CHARS.slice(0,2),CHARS.slice(4)],castle:[CHARS.slice(0,4)],everyone:[CHARS.slice(0,4),CHARS.slice(4)]};
+  $('r-grid').innerHTML=RESULT_ROWS[stageKey].map(row=>
+    '<div class="caught-row" style="grid-template-columns:repeat('+row.length+',1fr);width:'+(row.length/4*100)+'%">'+
+    row.map(c=>{
+      const n=stats.byChar[c[1]]||0;
+      return '<div class="caught-cell'+(n?'':' zero')+'"><img alt="'+c[1]+'" src="'+ASSETS[c[0]]+'"><div class="cnt">× '+n+'</div></div>';
+    }).join('')+'</div>'
+  ).join('');
   const obLine=$('r-ob-line');
   if(stats.obTotal>0){
     obLine.style.visibility='visible';
@@ -422,7 +428,7 @@ $('play-btn').addEventListener('click',()=>{
   startGame();
 });
 $('again-btn').addEventListener('click',()=>{if(soundOn){unlockAudio();purun();}startGame();});
-$('close-btn').addEventListener('click',()=>{location.href='game.html?v=16#onigokko';});
+$('close-btn').addEventListener('click',()=>{location.href='game.html?v=17#onigokko';});
 </script>
 <script src="i18n.js?v=3"></script>
 </body></html>
