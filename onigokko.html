@@ -63,7 +63,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1b1030;font-family:sy
       <button type="button" data-stage="everyone">みんな</button>
     </div>
     <button type="button" class="play-btn" id="play-btn">逢魔街で捕まえる</button>
-    <a class="backlink" href="game.html?v=3">← ゲームセンターへ戻る</a>
+    <a class="backlink" href="game.html?v=4">← ゲームセンターへ戻る</a>
   </section>
 
   <section class="screen" id="game">
@@ -162,7 +162,7 @@ renderSound();
 const field=$('field');
 let playing=false,ents=[],score=0,timeLeft=30,lastT=0,raf=0,spawnAcc=0,obAcc=0,obSmallAcc=0,rainQueue=[],eggQueue=[],rewarded=false;
 let stats=null;
-const SIZES=[{key:'large',label:'大きい',w:0.30,pts:10,vMin:66,vMax:114},{key:'normal',label:'普通',w:0.23,pts:20,vMin:120,vMax:180},{key:'small',label:'小さい',w:0.16,pts:30,vMin:198,vMax:276}];
+const SIZES=[{key:'large',label:'大きい',w:0.30,pts:10,vMin:76,vMax:131},{key:'normal',label:'普通',w:0.23,pts:20,vMin:138,vMax:207},{key:'small',label:'小さい',w:0.16,pts:30,vMin:228,vMax:317}];
 function fieldSize(){return{w:field.clientWidth,h:field.clientHeight};}
 function rand(a,b){return a+Math.random()*(b-a);}
 function spawnPos(w,h,ew,eh){
@@ -189,7 +189,7 @@ function spawnMochi(){
   makeEnt('mochi',c[0],s.w,rand(s.vMin,s.vMax),s.pts,{charName:c[1],sizeKey:s.key,sizeLabel:s.label});
 }
 function spawnRain(which){
-  const e=makeEnt('rain',which,0.23,rand(324,384),100,{charName:which==='rainF'?'Rain':'レイン',sizeKey:'rain',sizeLabel:'レイン'});
+  const e=makeEnt('rain',which,0.23,rand(373,442),100,{charName:which==='rainF'?'Rain':'レイン',sizeKey:'rain',sizeLabel:'レイン'});
   eggQueue.push({at:performance.now()+800,x:e.x,y:e.y});
 }
 function obstacleKind(){
@@ -197,7 +197,7 @@ function obstacleKind(){
 }
 function spawnObstacle(small,force){
   const o=force||obstacleKind();
-  return makeEnt('obstacle',o.key,small?0.16:0.23,small?rand(210,276):rand(126,174),o.pts,{obName:o.name,small:!!small});
+  return makeEnt('obstacle',o.key,small?0.16:0.23,small?rand(242,317):rand(145,200),o.pts,{obName:o.name,small:!!small});
 }
 function floatText(x,y,text,minus){
   const d=document.createElement('div');d.className='float'+(minus?' minus':'');
@@ -238,8 +238,8 @@ function step(now){
     }
     return false;});
   obAcc+=dt;obSmallAcc+=dt;
-  if(obAcc>5.2){obAcc=0;if(!ents.some(e=>e.kind==='obstacle'&&!e.small))spawnObstacle(false);}
-  if(obSmallAcc>7.1){obSmallAcc=0;if(!ents.some(e=>e.kind==='obstacle'&&e.small))spawnObstacle(true);}
+  if(obAcc>3.5){obAcc=0;if(!ents.some(e=>e.kind==='obstacle'&&!e.small))spawnObstacle(false);}
+  if(obSmallAcc>4.7){obSmallAcc=0;if(!ents.some(e=>e.kind==='obstacle'&&e.small))spawnObstacle(true);}
   for(const e of[...ents]){
     e.x+=e.vx*dt;e.y+=e.vy*dt;
     const maxBounces=e.kind==='obstacle'?1:Infinity;
@@ -258,7 +258,7 @@ function step(now){
 }
 function startGame(){
   ents.forEach(e=>e.el.remove());ents=[];score=0;timeLeft=30;rewarded=false;
-  spawnAcc=0.5;obAcc=2.5;obSmallAcc=4;
+  spawnAcc=0.5;obAcc=1.7;obSmallAcc=2.7;
   stats={caught:0,bySize:{},byChar:{},ob:{},obTotal:0};
   $('hud-score').textContent='0';$('hud-time').textContent='30';
   $('game-bg').src=ASSETS[STAGES[stageKey].bg];
@@ -291,7 +291,7 @@ $('play-btn').addEventListener('click',()=>{
   startGame();
 });
 $('again-btn').addEventListener('click',startGame);
-$('close-btn').addEventListener('click',()=>{location.href='game.html?v=3';});
+$('close-btn').addEventListener('click',()=>{location.href='game.html?v=4';});
 </script>
 <script src="i18n.js"></script>
 </body></html>
