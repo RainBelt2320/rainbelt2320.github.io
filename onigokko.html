@@ -2,7 +2,8 @@
 <title>もちぷににおにごっこ</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden;background:#1b1030;font-family:system-ui,sans-serif;color:#3a2166}
+html,body{margin:0;height:100dvh;overflow:hidden;background:#1b1030;font-family:system-ui,sans-serif;color:#3a2166}
+body{display:flex;align-items:center;justify-content:center}
 #stage{position:relative;width:min(100vw,calc(100dvh * 971 / 1619));height:min(100dvh,calc(100vw * 1619 / 971));margin:auto;overflow:hidden;background:#2a1850}
 .screen{position:absolute;inset:0;display:none;flex-direction:column;align-items:center}
 .screen.on{display:flex}
@@ -67,7 +68,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1b1030;font-family:sy
     </div>
     <p class="start-sub">🏆 ハイスコア <span id="hs-start-val">-</span> ポイント</p>
     <button type="button" class="play-btn" id="play-btn">逢魔街で捕まえる</button>
-    <a class="backlink" href="game.html?v=8">← ゲームセンターへ戻る</a>
+    <a class="backlink" href="game.html?v=9">← ゲームセンターへ戻る</a>
   </section>
 
   <section class="screen" id="game">
@@ -304,12 +305,10 @@ function endGame(){
 }
 $('play-btn').addEventListener('click',()=>{
   audio();
-  const st=$('stage');
-  if(st.requestFullscreen)st.requestFullscreen().catch(()=>{});
   startGame();
 });
 $('again-btn').addEventListener('click',startGame);
-$('close-btn').addEventListener('click',()=>{location.href='game.html?v=8';});
+$('close-btn').addEventListener('click',()=>{location.href='game.html?v=9';});
 </script>
 <script src="i18n.js"></script>
 </body></html>
