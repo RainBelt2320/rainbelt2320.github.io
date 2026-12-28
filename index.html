@@ -9,6 +9,15 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>RainBelt ― ホームページ</title>
+<script>
+try{
+  if(sessionStorage.getItem('rainbelt-entered')==='1'||location.hash){
+    document.documentElement.classList.add('rbSkipIntro');
+  }
+}catch(e){
+  if(location.hash)document.documentElement.classList.add('rbSkipIntro');
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -465,6 +474,7 @@ section[id]{scroll-margin-top:76px}
 </style>
 
 <style id="rb-intro-style">
+html.rbSkipIntro #rbIntro{display:none!important}
 #rbIntro{position:fixed;inset:0;z-index:99999;overflow:hidden;font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
 #rbIntro .rbDoor{position:absolute;top:0;height:100%;width:50.5%;background:radial-gradient(ellipse at 50% 30%,#3d1663 0%,#22093f 55%,#150428 100%);transition:transform 1.5s cubic-bezier(.7,0,.3,1)}
 #rbIntro .rbDoor.left{left:0;border-right:2px solid rgba(255,180,230,.35);box-shadow:inset -30px 0 60px rgba(0,0,0,.55)}
@@ -524,6 +534,28 @@ section[id]{scroll-margin-top:76px}
 <script>
 (function(){
   var intro=document.getElementById('rbIntro');
+  function markEntered(){
+    try{sessionStorage.setItem('rainbelt-entered','1');}catch(e){}
+  }
+  function scrollToHash(){
+    if(!location.hash)return;
+    var id=location.hash.slice(1);
+    try{id=decodeURIComponent(id);}catch(e){}
+    var target=document.getElementById(id);
+    if(!target)return;
+    var root=document.documentElement;
+    var prev=root.style.scrollBehavior;
+    root.style.scrollBehavior='auto';
+    target.scrollIntoView({block:'start'});
+    requestAnimationFrame(function(){root.style.scrollBehavior=prev;});
+  }
+  if(document.documentElement.classList.contains('rbSkipIntro')){
+    intro.style.display='none';
+    markEntered();
+    scrollToHash();
+    window.addEventListener('load',scrollToHash);
+    return;
+  }
   document.body.style.overflow='hidden';
   function chime(){
     try{
@@ -541,6 +573,7 @@ section[id]{scroll-margin-top:76px}
     }catch(e){}
   }
   document.getElementById('rbEnter').addEventListener('click',function(){
+    markEntered();
     chime();
     intro.classList.add('open');
     setTimeout(function(){intro.style.display='none';document.body.style.overflow='';},1650);
