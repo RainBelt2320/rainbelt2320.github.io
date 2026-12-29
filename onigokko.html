@@ -45,7 +45,7 @@ body{display:flex;align-items:center;justify-content:center}
 .result-card{position:absolute;inset:0;display:flex;flex-direction:column;gap:1.6%;background:linear-gradient(180deg,#fff8fd,#f4e9ff);border:3px solid #e9b8ff;border-radius:24px;padding:4.5% 5%;text-align:center;overflow-y:auto;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 10px 28px rgba(40,0,70,.35)}
 .result-card.back{transform:rotateY(180deg)}
 .rc-head{position:relative;min-height:2em;display:flex;align-items:center;justify-content:center}
-.rc-title{margin:0;padding:0 4.6em;color:#5b2a86;font-size:clamp(17px,5.4vw,25px);font-weight:900;letter-spacing:.04em}
+.rc-title{margin:0;padding:0 4.9em 0 .4em;color:#5b2a86;font-size:clamp(15px,4.7vw,21px);font-weight:900;letter-spacing:.02em;white-space:nowrap}
 .flip-btn{position:absolute;right:0;top:50%;transform:translateY(-50%);border:0;background:linear-gradient(180deg,#9b4dca,#7b2d9e);color:#fff;font-weight:800;font-size:clamp(13px,4vw,16px);border-radius:999px;padding:.42em .95em;cursor:pointer;box-shadow:0 3px 0 #552f86}
 .flip-btn:active{transform:translateY(calc(-50% + 2px));box-shadow:0 1px 0 #552f86}
 .big-score{font-size:clamp(42px,13vw,62px);font-weight:900;color:#d63384;line-height:1.05}
@@ -102,7 +102,7 @@ body{display:flex;align-items:center;justify-content:center}
     </div>
     <p class="start-sub">🏆 ハイスコア <span id="hs-start-val">-</span> ポイント</p>
     <button type="button" class="play-btn" id="play-btn">逢魔街で捕まえる</button>
-    <a class="backlink" href="game.html?v=17#onigokko">← ゲームセンターへ戻る</a>
+    <a class="backlink" href="game.html?v=18#onigokko">← ゲームセンターへ戻る</a>
     <button type="button" id="sound-btn">音楽・ぷるん音 オン</button>
   </section>
 
@@ -428,7 +428,7 @@ $('play-btn').addEventListener('click',()=>{
   startGame();
 });
 $('again-btn').addEventListener('click',()=>{if(soundOn){unlockAudio();purun();}startGame();});
-$('close-btn').addEventListener('click',()=>{location.href='game.html?v=17#onigokko';});
+$('close-btn').addEventListener('click',()=>{location.href='game.html?v=18#onigokko';});
 </script>
 <script src="i18n.js?v=3"></script>
 </body></html>
